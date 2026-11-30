@@ -1,0 +1,16 @@
+#pragma once
+void print_dz_1_1();
+void print_dz_1_2();
+void print_dz_1_3();
+void print_dz_1_4();
+void print_dz_1_5();
+void print_dz_1_6();
+void print_dz_1_7();
+void print_dz_1_8();
+void print_dz_1_9();
+void print_dz_1_10();
+void print_dz_1_11();
+void print_dz_1_12();
+void print_dz_1_13();
+void print_dz_1_14();
+void print_dz_1_15();
