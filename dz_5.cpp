@@ -170,9 +170,8 @@ void print_dz_5_5() {
         cin >> skorost;
         cout << "Введите признак наличия предыдущего нарушения: ";
         cin >> nalychie_narusheniya;
-        if (skorost > 110) {
-            cout << "Штраф составляет 3000 рублей" << endl;
-            cout << "Превышение на: " << skorost - 60 << endl;
+        if (skorost > 70 and nalychie_narusheniya == 1) {
+            shtraf
         }
         if (skorost <= 60) {
             cout << "Нарушение отсутствует" << endl;
@@ -192,7 +191,7 @@ void print_dz_5_5() {
             cout << "Превышение на: " << skorost - 60 << endl;
         }
 
-        if (skorost > 70 and nalychie_narusheniya == 1)
+
 
     }
 }
