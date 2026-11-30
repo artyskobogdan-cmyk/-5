@@ -164,12 +164,35 @@ void print_dz_5_5() {
     cin >> colichestvo_avto;
     int skorost;
     bool nalychie_narusheniya;
+    int shtraf;
     for (int i = 1; i <= colichestvo_avto; i++) {
         cout << "Введите фактическую скорость в целых километрах в час от 0 до 220 включительно: ";
         cin >> skorost;
         cout << "Введите признак наличия предыдущего нарушения: ";
         cin >> nalychie_narusheniya;
-        
+        if (skorost > 110) {
+            cout << "Штраф составляет 3000 рублей" << endl;
+            cout << "Превышение на: " << skorost - 60 << endl;
+        }
+        if (skorost <= 60) {
+            cout << "Нарушение отсутствует" << endl;
+        }
+        if (skorost > 60 and skorost <= 70) {
+            shtraf = 0;
+            cout << "Назначается предупреждение без денежного штрафа" << endl;
+        }
+        if (skorost > 70 and skorost <= 90) {
+            shtraf = 500;
+            cout << "Штраф составляет: " << shtraf << "рублей" << endl;
+            cout << "Превышение на: " << skorost - 60 << endl;
+        }
+        if (skorost > 90 and skorost <= 110) {
+            shtraf = 1500;
+            cout << "Штраф составляет: " << shtraf << "рублей" << endl;
+            cout << "Превышение на: " << skorost - 60 << endl;
+        }
+
+        if (skorost > 70 and nalychie_narusheniya == 1)
 
     }
 }
