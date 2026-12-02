@@ -194,18 +194,6 @@ void print_dz_5_5() {
     cout << "Количество автомобилей с предупреждением: " << colichestvo_avto_s_predupreshdeniem << endl;
     cout << "Количество автомобилей без нарушений: " << colichestvo_avto_bez_naruchenyi<< endl;
 }
-//Разработайте консольную программу для имитации авторизации пользователя в системе с ограниченным количеством попыток.
-//В системе заранее установлен правильный код доступа 4826. 
-//Пользователь вводит состояние блокировки аккаунта : значение 1 означает, что аккаунт заблокирован, значение 0 - что аккаунт доступен для авторизации.
-//Если аккаунт изначально заблокирован, ввод кода доступа не производится и авторизация невозможна.
-//Для незаблокированного аккаунта предоставляется не более трёх попыток ввода кода.
-//Каждый ввод представляет собой целое число от 0 до 9999 включительно.
-//Если введённый код совпадает с установленным, авторизация считается успешной, а дальнейшие попытки не запрашиваются.
-//Если код неверный, пользователь может повторить попытку при условии, что установленный лимит ещё не исчерпан.
-//После трёх неудачных попыток аккаунт блокируется.
-//Правильный код, введённый на третьей попытке, означает успешную авторизацию и не приводит к блокировке.
-//Выведите на экран исходное состояние блокировки аккаунта, результат каждой выполненной попытки, 
-//количество использованных попыток, количество неудачных попыток, итоговое состояние блокировки и результат авторизации.
 
 void print_dz_5_6() {
     system("cls");
@@ -213,33 +201,94 @@ void print_dz_5_6() {
     int parol = 0;
     bool sostoyanie_blokirovki;
     int schetchik = 3;
-    while(parol != 4826) {
-        cout << "Введите пароль: ";
-        cin >> parol;
-        cout << parol << endl;
-        schetchik--;
-        if (schetchik == 0) {
-            break;
+    cout << "Состояние блокировки аккаунта";
+    cin >> sostoyanie_blokirovki;
+    if (sostoyanie_blokirovki == 0) {
+        while (parol != 4826) {
+            cout << "Введите пароль: ";
+            cin >> parol;
+            cout << parol << endl;
+            schetchik--;
+            if (parol == 4826) {
+                cout << "Введеный пароль верен, количество поаыток: " << 3 - schetchik << endl;
+                break;
+            }
+            if (schetchik == 0) {
+                cout << "Привышен лимит попыток, количество попыток: " << 3 - schetchik << endl;
+                break;
+            }
         }
-
+        if (schetchik == 0) {
+            sostoyanie_blokirovki = 1;
+        }
     }
-
 }
 
 void print_dz_5_7() {
     system("cls");
     cout << "=== Часть 5 / Задание 7 ===" << endl << endl;
-
+    cout << "Задание 7 не существует, так нужно" << endl << endl;
 }
 
 void print_dz_5_8() {
     system("cls");
     cout << "=== Часть 5 / Задание 8 ===" << endl << endl;
-
+    int zaryad;
+    int vybranyi_rezim;
+    int zaplanirovanoe_colychestvo_chasov;
+    bool rezim_sberezeniya = 0;
+    int colychestvo_chasov = 0;
+    cout << "Введите начальный уровень заряда: ";
+    cin >> zaryad;
+    cout << "Введите запланированыое количеств часов: ";
+    cin >> zaplanirovanoe_colychestvo_chasov;
+    cout << "Введите режим работы: ";
+    cin >> vybranyi_rezim;
+    int rasxod;
+    if(vybranyi_rezim == 1){
+        rasxod = 12;
+        for (int i = 1;i <= zaplanirovanoe_colychestvo_chasov;i++) {
+            if (zaryad <= 20) {
+                rasxod = 5;
+            }
+            if (zaryad > 0) {
+                colychestvo_chasov++;
+                zaryad -= rasxod;
+                cout << "Прошел " << colychestvo_chasov << " час работы, потрачено 12%, текущий заряд батареи: " << zaryad << endl;
+            }
+            if (zaryad >= 0) {
+                cout << "Заряд закончился" << endl;
+            }
+            if (zaryad >= 0 and colychestvo_chasov == zaplanirovanoe_colychestvo_chasov) {
+                cout << "Работа завершена, оставшееся количество процентов: " << zaryad << endl;
+            }
+        }
+        if (vybranyi_rezim == 2) {
+            rasxod = 19;
+            for (int i = 1;i <= zaplanirovanoe_colychestvo_chasov;i++) {
+                if (zaryad <= 20) {
+                    rasxod = 5;
+                }
+                if (zaryad > 0) {
+                    colychestvo_chasov++;
+                    zaryad -= rasxod;
+                    cout << "Прошел " << colychestvo_chasov << " час работы, потрачено 12%, текущий заряд батареи: " << zaryad << endl;
+                }
+                if (zaryad >= 0) {
+                    cout << "Заряд закончился" << endl;
+                }
+                if (zaryad >= 0 and colychestvo_chasov == zaplanirovanoe_colychestvo_chasov) {
+                    cout << "Работа завершена, оставшееся количество процентов: " << zaryad << endl;
+                }
+            }
+        }
+    }
 }
 
 void print_dz_5_9() {
     system("cls");
     cout << "=== Часть 5 / Задание 9 ===" << endl << endl;
+
+
 
 }
