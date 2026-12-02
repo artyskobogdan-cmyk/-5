@@ -4,7 +4,7 @@
 #include "dz_3.h"
 #include "dz_4.h"
 #include "dz_5.h"
-
+#include "dz_6.h"
 
 
 #include <iostream>
@@ -181,5 +181,28 @@ int main() {
 		if (selected_pod_menu == 6) { print_dz_5_7(); }
 		if (selected_pod_menu == 7) { print_dz_5_8(); }
 		if (selected_pod_menu == 8) { print_dz_5_9(); }
+	}
+
+	// дз 6
+	switch (selected_main_menu_value) {
+		// выбрана 6 домашка в главном меню
+	case 5:
+		// список заданий из 6 домашнего задания
+
+		int selected_pod_menu = switch_menu("Меню ДЗ 5", pod_menu, 10);
+
+		if (selected_pod_menu == -1) {
+
+		}
+		if (selected_pod_menu == 0) { print_dz_6_1(); }
+		if (selected_pod_menu == 1) { print_dz_6_2(); }
+		if (selected_pod_menu == 2) { print_dz_6_3(); }
+		if (selected_pod_menu == 3) { print_dz_6_4(); }
+		if (selected_pod_menu == 4) { print_dz_6_5(); }
+		if (selected_pod_menu == 5) { print_dz_6_6(); }
+		if (selected_pod_menu == 6) { print_dz_6_7(); }
+		if (selected_pod_menu == 7) { print_dz_6_8(); }
+		if (selected_pod_menu == 8) { print_dz_6_9(); }
+		if (selected_pod_menu == 9) { print_dz_6_10(); }
 	}
 }
